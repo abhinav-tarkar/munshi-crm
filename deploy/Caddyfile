@@ -1,0 +1,5 @@
+# Free automatic HTTPS. Replace the domain, point its DNS A record at this server, then: sudo systemctl reload caddy
+crm.yourcompany.com {
+    encode gzip
+    reverse_proxy localhost:3000
+}

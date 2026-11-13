@@ -1,0 +1,21 @@
+[Unit]
+Description=Munshi CRM
+After=network.target
+
+[Service]
+Type=simple
+User=munshi
+WorkingDirectory=/opt/munshi-crm
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/munshi-crm/data
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

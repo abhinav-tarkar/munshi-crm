@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Cloud — example company website</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #fbfbfd; }
+    header, main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    h1 { font-size: 40px; line-height: 1.1; margin: 24px 0 12px; }
+    form { background: #fff; border: 1px solid #e3e6ec; border-radius: 12px; padding: 24px; display: grid; gap: 10px; }
+    input, textarea { padding: 10px; border: 1px solid #d5d9e2; border-radius: 8px; font: inherit; }
+    button { padding: 12px; border: 0; border-radius: 8px; background: #111827; color: #fff; font: 600 15px system-ui; cursor: pointer; }
+    .ok { background: #e3f4ec; color: #1d7f53; padding: 12px; border-radius: 8px; }
+    .note { margin-top: 40px; padding: 16px; background: #fff7e0; border-radius: 8px; font-size: 14px; }
+    @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><strong>Acme Cloud</strong></header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Inventory software for growing retailers</h1>
+        <p>This page stands in for your real website. Its signup form keeps working exactly as before — the CRM script quietly sends a copy of each signup to your CRM as a lead.</p>
+      </div>
+      <!-- Your existing signup form: nothing about it needs to change. -->
+      <form id="signup-form" name="Free trial signup">
+        <strong>Start your free trial</strong>
+        <input name="full_name" placeholder="Full name" required autocomplete="name">
+        <input name="email" type="email" placeholder="Work email" required autocomplete="email">
+        <input name="phone" type="tel" placeholder="Phone" autocomplete="tel">
+        <input name="company" placeholder="Company" autocomplete="organization">
+        <input name="job_title" placeholder="Job title">
+        <input name="password" type="password" placeholder="Choose a password" required autocomplete="new-password">
+        <textarea name="message" placeholder="What are you hoping to solve?"></textarea>
+        <input name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <button type="submit">Create my account</button>
+      </form>
+    </div>
+    <p class="note">Open this page with <code>?utm_source=google&amp;utm_campaign=diwali-sale</code> on the URL to see campaign tracking land on the lead.</p>
+  </main>
+
+  <script>
+    // Stand-in for your site's own signup logic (normally your backend creates the account).
+    document.getElementById('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      e.target.outerHTML = '<div class="ok">Account created — check your inbox. (This is the website’s own behaviour.)</div>';
+    });
+  </script>
+
+  <!-- ↓↓↓ The only thing you add to your website. Get your own snippet in CRM → Settings → Website forms. ↓↓↓ -->
+  <script src="http://localhost:3000/embed/crm-capture.js"
+          data-crm="http://localhost:3000"
+          data-key="REPLACE_WITH_YOUR_FORM_KEY"
+          data-forms="auto" data-debug async></script>
+</body>
+</html>

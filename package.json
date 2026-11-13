@@ -1,0 +1,32 @@
+{
+  "name": "munshi-crm",
+  "version": "3.0.0",
+  "description": "Free, open-source sales CRM that turns every website signup into a lead. Zero dependencies, runs on Node.js alone.",
+  "keywords": [
+    "crm",
+    "sales",
+    "leads",
+    "self-hosted",
+    "open-source",
+    "india",
+    "website-lead-capture"
+  ],
+  "homepage": "https://abhinavspambox.github.io/projects/munshi-crm/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhinavspambox/munshi-crm.git"
+  },
+  "license": "MIT",
+  "author": "Abhinav Kumar Tarkar",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:saas": "CRM_MODE=saas node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/*.test.js"
+  }
+}
