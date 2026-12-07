@@ -1,6 +1,6 @@
 # Munshi CRM
 
-[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-6_min-c6ff3d?style=flat-square&logo=youtube&logoColor=black)](https://abhinavspambox.github.io/projects/munshi-crm/) ![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5+-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Zero dependencies](https://img.shields.io/badge/npm_dependencies-0-success?style=flat-square) ![Tests: 26 passing](https://img.shields.io/badge/tests-26_passing-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-6_min-c6ff3d?style=flat-square&logo=youtube&logoColor=black)](https://abhinav-tarkar.github.io/projects/munshi-crm/) ![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5+-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Zero dependencies](https://img.shields.io/badge/npm_dependencies-0-success?style=flat-square) ![Tests: 26 passing](https://img.shields.io/badge/tests-26_passing-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **A free, open-source sales CRM that turns every signup on your website into a lead, then helps your team follow up and close the deal.**
 
@@ -10,7 +10,7 @@
 - **Zero dependencies.** Runs on Node.js alone, with nothing to install from npm, and uses no paid services.
 - **Built for Indian businesses** (₹ and lakh/crore formatting, GST-style quotes, WhatsApp logging, DPDP Act tools), and works anywhere.
 
-[Watch the 6-minute demo](https://abhinavspambox.github.io/projects/munshi-crm/) · [Features](docs/FEATURES.md) · [Deploy it](docs/DEPLOYMENT.md)
+[Watch the 6-minute demo](https://abhinav-tarkar.github.io/projects/munshi-crm/) · [Features](docs/FEATURES.md) · [Deploy it](docs/DEPLOYMENT.md)
 
 ![Munshi CRM dashboard](docs/screenshots/dashboard.png)
 
@@ -54,7 +54,7 @@
 You need **Node.js 22.5 or newer**. Nothing else.
 
 ```bash
-git clone https://github.com/abhinavspambox/munshi-crm.git
+git clone https://github.com/abhinav-tarkar/munshi-crm.git
 cd munshi-crm
 npm start                          # one company → http://localhost:3000
 ```
@@ -139,4 +139,4 @@ Issues and pull requests are welcome. Please run `npm test` before opening a pul
 
 [MIT](LICENSE). Free to use, change and share, for any number of users and companies, including commercial use.
 
-Built by [Abhinav Kumar Tarkar](https://abhinavspambox.github.io/).
+Built by [Abhinav Kumar Tarkar](https://abhinav-tarkar.github.io/).
