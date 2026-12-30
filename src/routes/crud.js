@@ -70,7 +70,8 @@ module.exports = function (r) {
       if (['leads', 'contacts', 'companies', 'deals', 'tasks'].includes(def.table)) data.updated_at = now();
       q.update(def.table, id, data);
       const row = getRow(def, id);
-      audit(user, 'update', name, id, Object.keys(data).filter(k => k !== 'updated_at'));
+      // The log names only the fields whose value really changed, not every field the form sent.
+      audit(user, 'update', name, id, Object.keys(data).filter(k => k !== 'updated_at' && String(old[k] ?? '') !== String(row[k] ?? '')));
       if (def.afterUpdate) def.afterUpdate(row, old, user);
       return row;
     });

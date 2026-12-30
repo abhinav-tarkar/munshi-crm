@@ -75,7 +75,7 @@ module.exports = function (r) {
       if (SECRET_SETTINGS.includes(k) && v === MASK) continue;
       if (k === 'email_provider' && !['none', 'brevo', 'resend', 'smtp'].includes(v)) throw new HttpError(400, 'Unknown email provider');
       if (k === 'visibility' && !['all', 'own'].includes(v)) throw new HttpError(400, 'Invalid visibility');
-      if (k === 'brand_color' && v && !/^#[0-9a-f]{6}$/i.test(v)) throw new HttpError(400, 'Brand colour must look like #3346b0');
+      if (k === 'brand_color' && v && !/^#[0-9a-f]{6}$/i.test(v)) throw new HttpError(400, 'Brand colour must look like #8c1c33');
       if (k === 'brand_logo' && v) {
         if (!/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(v)) throw new HttpError(400, 'Logo must be a PNG, JPG, WebP or SVG image');
         if (v.length > 300000) throw new HttpError(400, 'Logo must be under about 200 KB');
@@ -123,6 +123,11 @@ module.exports = function (r) {
   });
   r.get('/api/audit', ({ user, query }) => {
     auth.requireRole(user, 'admin');
+    // One record's own log, for the consent drawer. Privacy actions name the record in the singular, so both spellings count.
+    if (query.entity && query.entity_id) {
+      const plural = { lead: 'leads', contact: 'contacts' }[query.entity] || query.entity;
+      return { rows: q.all('SELECT a.id, a.action, a.details, a.created_at, u.name AS user_name FROM audit_log a LEFT JOIN users u ON u.id=a.user_id WHERE a.org_id=? AND a.entity IN (?,?) AND a.entity_id=? ORDER BY a.id DESC LIMIT 100', orgId(), query.entity, plural, Number(query.entity_id)) };
+    }
     return { rows: q.all('SELECT a.*, u.name AS user_name FROM audit_log a LEFT JOIN users u ON u.id=a.user_id WHERE a.org_id=? ORDER BY a.id DESC LIMIT ? OFFSET ?', orgId(), Math.min(Number(query.limit) || 200, 1000), Number(query.offset) || 0) };
   });
 

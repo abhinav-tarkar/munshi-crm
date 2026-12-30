@@ -80,7 +80,7 @@ async function renderDetail(type, id, el) {
     const consent = rec.unsubscribed_at ? `<span class="pill pill-lost">Unsubscribed</span> <span class="muted small">${esc(dateTime(rec.unsubscribed_at))}</span>`
       : rec.consent_marketing ? `<span class="pill pill-won">Agreed</span> <span class="muted small">${esc(rec.consent_source || '')} · ${esc(dateTime(rec.consent_at))}</span>${rec.consent_text ? `<div class="small muted">“${esc(rec.consent_text)}”</div>` : ''}`
       : '<span class="muted">Not recorded</span>';
-    left += `<section class="panel"><h3>Marketing consent</h3><div>${consent}</div></section>`;
+    left += `<section class="panel"><div class="panel-head"><h3>Marketing consent</h3><button class="link-btn" data-act="consent">${isAdmin() ? 'Consent and audit' : 'See the record'}</button></div><div>${consent}</div></section>`;
   }
   el.innerHTML = `<a class="back" href="#/${type === 'deal' ? 'deals' : path}">${cap(path)}</a>
     <div class="record-head"><div class="avatar">${esc(initials(title))}</div><div class="rh-text"><h1>${esc(title)}</h1><div class="sub">${esc(subtitle)} ${headExtra}</div></div>
@@ -104,6 +104,7 @@ async function renderDetail(type, id, el) {
           { submitLabel: 'Erase permanently', extraHtml: `<p>This permanently removes ${esc(fullName(rec))}’s name, email, phone, messages and notes from every lead and contact with this email, and adds them to the do-not-contact list. Deals and totals are kept for your reports. This cannot be undone.</p>` });
         if (r) { toast('Personal data erased'); reload(); }
       }
+      if (act === 'consent') await consentDrawer(type, rec);
       if (act === 'sequence') {
         const r = await formModal('Add to a sequence', [{ k: 'seq', label: 'Sequence', required: true, options: () => (App.meta.sequences || []).filter(x => x.active).map(x => ({ value: x.id, label: x.name })) }], {},
           v => POST(`/api/sequences/${v.seq}/enroll`, { entity_type: type, entity_id: id }), { submitLabel: 'Start sequence', extraHtml: '<p class="muted small">Emails go out automatically on schedule from your email settings. The sequence stops by itself if they unsubscribe, are converted, or you log a call, meeting or WhatsApp with them.</p>' });
@@ -114,7 +115,7 @@ async function renderDetail(type, id, el) {
       if (act === 'convert') convertLead(rec);
       if (act === 'newdeal') { const s = await formModal('New deal', fieldsFor('deals'), { owner_id: App.me.id, contact_id: type === 'contact' ? rec.id : null, company_id: type === 'company' ? rec.id : rec.company_id, title: `${rec.company_name || rec.name || fullName(rec)} – ` }, v => POST('/api/deals', v), { wide: true }); if (s) location.hash = `#/deals/${s.id}`; }
       if (act === 'newcontact') { const s = await formModal('New contact', fieldsFor('contacts'), { company_id: rec.id, owner_id: App.me.id }, v => POST('/api/contacts', v), { wide: true }); if (s) reload(); }
-      if (act === 'won') { await PUT(`/api/deals/${id}`, { stage_id: App.meta.stages.find(s => s.kind === 'won').id }); toast('Deal won — nice work'); reload(); }
+      if (act === 'won') { await PUT(`/api/deals/${id}`, { stage_id: App.meta.stages.find(s => s.kind === 'won').id }); toast('Deal won. Nice work'); reload(); }
       if (act === 'lost') {
         const r = await formModal('Mark deal as lost', [{ k: 'lost_reason', label: 'Why was it lost?', type: 'select-or-text', options: () => App.meta.lost_reasons, required: true }], {}, async v => v);
         if (r) { await PUT(`/api/deals/${id}`, { stage_id: App.meta.stages.find(s => s.kind === 'lost').id, lost_reason: r.lost_reason }); toast('Deal marked lost'); reload(); }
@@ -123,6 +124,16 @@ async function renderDetail(type, id, el) {
       if (act === 'quote') location.hash = `#/quotes/new?deal=${id}`;
     } catch (err) { fail(err); }
   });
+}
+/** What was agreed, when and how, then who has touched this person's record. The log itself is for admins only. */
+async function consentDrawer(type, rec) {
+  const state = rec.unsubscribed_at ? ['Unsubscribed', 'pill-lost'] : rec.consent_marketing ? ['Agreed', 'pill-won'] : ['Not recorded', ''];
+  const rows = isAdmin() ? (await GET(`/api/audit?entity=${type}&entity_id=${rec.id}`)).rows : null;
+  const changed = a => { try { const d = JSON.parse(a.details || 'null'); return Array.isArray(d) && d.length ? `Changed ${d.map(k => k === 'cf' ? 'more details' : k.replace(/_id$/, '').replace(/_/g, ' ')).join(', ')}` : ''; } catch { return ''; } };
+  modal('Consent and audit', `<p><span class="pill ${state[1]}">${state[0]}</span></p>
+    ${infoRows([['Marketing', rec.consent_marketing ? 'Agreed to receive emails' : 'No agreement on record'], ['When', rec.consent_at ? dateTime(rec.consent_at) : ''], ['How', rec.consent_source], ['Words agreed to', rec.consent_text],
+      ['Unsubscribed', rec.unsubscribed_at ? dateTime(rec.unsubscribed_at) : ''], ['Do not email', rec.do_not_email ? 'Yes' : '']])}
+    ${rows ? `<h3 class="mt">Who touched this record</h3>${rows.length ? `<ol class="trail">${rows.map(a => `<li><b>${esc(cap(a.action.replace(/_/g, ' ')))}</b><span class="sub">${esc(a.user_name || 'System')}, ${esc(dateTime(a.created_at))}</span>${changed(a) ? `<div class="small">${esc(changed(a))}</div>` : ''}</li>`).join('')}</ol>` : '<p class="muted">No changes by your team yet. The form or import that created it is shown above.</p>'}` : ''}`, { drawer: true });
 }
 function dealMiniList(deals) {
   if (!deals.length) return '<p class="muted">No deals yet.</p>';

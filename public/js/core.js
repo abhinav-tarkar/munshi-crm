@@ -81,10 +81,10 @@ function toast(msg, kind = 'ok') {
 }
 const fail = e => toast(e.message || String(e), 'err');
 
-function modal(title, bodyHtml, { wide = false, onOpen } = {}) {
+function modal(title, bodyHtml, { wide = false, drawer = false, onOpen } = {}) {
   closeModal();
   const wrap = document.createElement('div');
-  wrap.className = 'modal-wrap'; wrap.id = 'modal';
+  wrap.className = drawer ? 'modal-wrap drawer' : 'modal-wrap'; wrap.id = 'modal';
   wrap.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <header><h2 id="modal-title">${esc(title)}</h2><button class="icon-btn" data-close aria-label="Close">✕</button></header>
     <div class="modal-body">${bodyHtml}</div></div>`;
@@ -92,11 +92,15 @@ function modal(title, bodyHtml, { wide = false, onOpen } = {}) {
   wrap.addEventListener('mousedown', e => { if (e.target === wrap) closeModal(); });
   on(wrap, 'click', '[data-close]', () => closeModal());
   const first = wrap.querySelector('input:not([type=hidden]),select,textarea');
-  if (first) setTimeout(() => first.focus(), 30);
+  if (first) setTimeout(() => first.focus(), 30); else $('[data-close]', wrap).focus();
   if (onOpen) onOpen(wrap);
   return wrap;
 }
-function closeModal() { const m = $('#modal'); if (m) { m.remove(); if (m._onClose) m._onClose(); } }
+function closeModal() {
+  const m = $('#modal'); if (!m) return;
+  if (m.classList.contains('drawer') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { m.id = ''; m.classList.add('out'); setTimeout(() => m.remove(), 190); } else m.remove();
+  if (m._onClose) m._onClose();
+}
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 function confirmBox(message, okLabel = 'Delete') {
@@ -226,7 +230,7 @@ function applyBranding() {
 function applyTheme(t) {
   const root = document.documentElement;
   if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
-  if (App.settings.brand_color && (t === 'dark' || (!t || t === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches)) root.style.setProperty('--tint', mix(App.settings.brand_color, 0.82, '#1b2030'));
+  if (App.settings.brand_color && (t === 'dark' || (!t || t === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches)) root.style.setProperty('--tint', mix(App.settings.brand_color, 0.82, '#261b1c'));
 }
 function shade(hex, pct) { const n = parseInt(hex.slice(1), 16); const f = x => Math.max(0, Math.min(255, Math.round(x + x * pct / 100))); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(f).map(x => x.toString(16).padStart(2, '0')).join(''); }
 function mix(hex, w, base = '#ffffff') { const a = parseInt(hex.slice(1), 16), b = parseInt(base.slice(1), 16); const m = (x, y) => Math.round(x * (1 - w) + y * w); return '#' + [m(a >> 16, b >> 16), m((a >> 8) & 255, (b >> 8) & 255), m(a & 255, b & 255)].map(x => x.toString(16).padStart(2, '0')).join(''); }

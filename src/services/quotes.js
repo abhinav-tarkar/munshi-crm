@@ -22,7 +22,7 @@ function brandBlock() {
 }
 function renderQuoteHtml(qu, items, { publicView = false, token = '' } = {}) {
   const fmt = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: qu.currency || 'INR' }).format(n || 0);
-  const color = getSetting('brand_color', '') || '#3346b0';
+  const color = getSetting('brand_color', '') || '#8c1c33';
   const brand = getSetting('company_brand', '');
   const responded = ['accepted', 'rejected'].includes(qu.status);
   const expired = qu.valid_until && qu.valid_until < localToday() && !responded;
