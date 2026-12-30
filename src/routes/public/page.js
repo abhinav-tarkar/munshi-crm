@@ -4,7 +4,7 @@ const { getSetting, getPlatform } = require('../../db');
 const { esc } = require('../../services/quotes');
 
 function page(title, inner, { narrow = true, script = '' } = {}) {
-  const color = getSetting('brand_color', '') || '#3346b0', logo = getSetting('brand_logo', ''), brand = getSetting('company_brand', '') || getPlatform('platform_name', '');
+  const color = getSetting('brand_color', '') || '#8c1c33', logo = getSetting('brand_logo', ''), brand = getSetting('company_brand', '') || getPlatform('platform_name', '');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg">
 <title>${esc(title)}${brand ? ' · ' + esc(brand) : ''}</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1b2230;min-height:100vh;padding:24px 16px}

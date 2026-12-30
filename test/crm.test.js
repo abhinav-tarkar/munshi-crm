@@ -61,6 +61,17 @@ test('setup, capture, dedupe, convert', async () => {
   assert.equal(deal.value, 5000); assert.equal(deal.company_name, 'biz.in');
 });
 
+test('the audit log of one record names only what changed', async () => {
+  const lead = (await call('POST', '/api/leads', { first_name: 'Asha', email: 'asha@audit.test', phone: '1' })).body;
+  const other = (await call('POST', '/api/leads', { first_name: 'Ravi', email: 'ravi@audit.test' })).body;
+  await call('PUT', `/api/leads/${lead.id}`, { first_name: 'Asha', email: 'asha@audit.test', phone: '+91 90000 00000' });
+  await call('PUT', `/api/leads/${other.id}`, { first_name: 'Ravindra' });
+  const { rows } = (await call('GET', `/api/audit?entity=lead&entity_id=${lead.id}`)).body;
+  assert.deepEqual(rows.map(r => r.action), ['update', 'create']);
+  assert.ok(JSON.parse(rows[0].details).includes('phone'));
+  assert.ok(!JSON.parse(rows[0].details).includes('email'));
+});
+
 test('blank optional values never cause server errors', async () => {
   let r = await call('POST', '/api/products', { name: 'P', price: null, tax_rate: null, active: null });
   assert.equal(r.status, 200); assert.equal(r.body.price, 0); assert.equal(r.body.active, 1);

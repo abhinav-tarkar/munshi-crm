@@ -36,7 +36,7 @@ async function renderDeals(el) {
       const ds = rows.filter(d => d.stage_id === s.id);
       const v = ds.reduce((a, d) => a + d.value, 0);
       return `<section class="kcol" data-stage="${s.id}" aria-label="${esc(s.name)}"><header><div class="kname">${esc(s.name)} <span class="kcount">${ds.length}</span></div>
-        <div class="kval">${moneyShort(v)} <span class="muted">· ${s.probability}%</span></div><div class="kfill" style="--p:${s.probability}%"></div></header>
+        <div class="kval">${moneyShort(v)} <span class="muted">· ${s.probability}%</span></div><div class="kfill" style="--pf:${s.probability / 100}"></div></header>
         <div class="kcards">${ds.map(d => {
           const days = Math.floor((Date.now() - utc(d.stage_changed_at || d.created_at)) / 864e5);
           const late = d.expected_close && d.expected_close < today;
@@ -47,6 +47,19 @@ async function renderDeals(el) {
             ${days >= 14 ? `<div class="stale">${days} days in this stage</div>` : ''}</article>`; }).join('') || '<p class="kempty">Drop deals here</p>'}</div></section>`;
     }).join('')}</div>
     <div class="dropzones"><div class="dz dz-won" data-kind="won">Drop here to mark won</div><div class="dz dz-lost" data-kind="lost">Drop here to mark lost</div></div>`;
+  }
+
+  // Cards glide from where they were to where they now belong, so a move is easy to follow.
+  async function reloadWithGlide(movedId) {
+    const before = new Map($$('.kcard', el).map(c => [c.dataset.id, c.getBoundingClientRect()]));
+    await load();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('.kcard', el).forEach(c => {
+      const a = before.get(c.dataset.id), b = c.getBoundingClientRect();
+      if (c.dataset.id === String(movedId)) { c.classList.add('landed'); setTimeout(() => c.classList.remove('landed'), 1200); }
+      if (still || !a || (a.left === b.left && a.top === b.top)) return;
+      c.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    });
   }
 
   // Drag & drop between stages
@@ -64,12 +77,20 @@ async function renderDeals(el) {
         if (!r) return load();
         await PUT(`/api/deals/${id}`, { stage_id: App.meta.stages.find(s => s.kind === 'lost').id, lost_reason: r.lost_reason }); toast('Deal marked lost');
       } else if (t.dataset.kind === 'won') {
-        await PUT(`/api/deals/${id}`, { stage_id: App.meta.stages.find(s => s.kind === 'won').id }); toast('Deal won — nice work');
+        await PUT(`/api/deals/${id}`, { stage_id: App.meta.stages.find(s => s.kind === 'won').id }); toast('Deal won. Nice work');
       } else await PUT(`/api/deals/${id}`, { stage_id: Number(t.dataset.stage) });
-      load();
+      await reloadWithGlide(id);
     } catch (err) { fail(err); }
   });
-  on(el, 'keydown', '.kcard', (e, t) => { if (e.key === 'Enter') location.hash = `#/deals/${t.dataset.id}`; });
+  // Keyboard: Enter opens a deal, Alt with an arrow key moves it one stage.
+  on(el, 'keydown', '.kcard', async (e, t) => {
+    if (e.key === 'Enter') return void (location.hash = `#/deals/${t.dataset.id}`);
+    if (!e.altKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const col = t.closest('.kcol'), next = e.key === 'ArrowRight' ? col.nextElementSibling : col.previousElementSibling, id = t.dataset.id;
+    if (!next) return;
+    try { await PUT(`/api/deals/${id}`, { stage_id: Number(next.dataset.stage) }); await reloadWithGlide(id); const c = $(`.kcard[data-id="${id}"]`, el); if (c) c.focus(); toast(`Moved to ${next.getAttribute('aria-label')}`); } catch (err) { fail(err); }
+  });
   on(el, 'click', 'tr[data-href] td', (e, td) => { if (!e.target.closest('a')) location.hash = td.parentElement.dataset.href; });
   on(el, 'click', '[data-mode]', (e, t) => { st.mode = t.dataset.mode; renderDeals(el).catch(fail); });
   $('#q', el).oninput = debounce(e => { st.q = e.target.value; load().catch(fail); });
