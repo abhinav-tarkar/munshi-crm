@@ -1,6 +1,23 @@
+# Customer data, keys and backups
 data/
-.env
-node_modules/
+backups/
+uploads/
+.app-secret
 *.sqlite
-*.sqlite-wal
-*.sqlite-shm
+*.sqlite-*
+*.db
+*.db-*
+*.sql.gz
+*.dump
+*.bak
+
+# Settings with secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+node_modules/
+*.log
+.DS_Store

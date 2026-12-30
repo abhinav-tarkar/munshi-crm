@@ -18,7 +18,7 @@ For IT teams and anyone reviewing Munshi CRM before they run it.
 - Roles: sales rep, manager, admin; optional "reps see only their own records". A separate platform-owner flag controls backups and the companies console.
 
 ## Data protection
-- Stored credentials (email passwords, API keys, Telegram tokens, 2FA secrets) are encrypted with AES-256-GCM using a server key (`APP_SECRET` or `data/.app-secret`).
+- Stored credentials (email passwords, API keys, Telegram tokens, 2FA secrets) are encrypted with AES-256-GCM using a server key (`APP_SECRET` or `data/.app-secret`). There is no built-in key: a short, empty or placeholder one stops the CRM at start-up.
 - Email unsubscribe and click-tracking links are HMAC-signed; quote and booking links use unguessable tokens.
 - Webhooks can be HMAC-signed; webhook targets on private network addresses are refused.
 - Erasure removes personal data and keeps only a one-way hash of the email on the do-not-contact list.

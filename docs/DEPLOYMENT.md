@@ -27,8 +27,11 @@ Point your domain's DNS (A record) at the server first. Set `TRUST_PROXY=1` in `
 ## Docker
 
 ```bash
-docker compose -f deploy/docker-compose.yml up -d
+cp .env.example .env     # edit PUBLIC_URL
+docker compose --env-file .env -f deploy/docker-compose.yml up -d
 ```
+
+The port is published on `127.0.0.1` only, so use Caddy or Cloudflare Tunnel on the same machine for HTTPS. On a trusted office network you can set `CRM_BIND=0.0.0.0` in `.env`.
 
 The database, encryption key and backups live in the `crm-data` volume.
 

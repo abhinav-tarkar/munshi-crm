@@ -1,10 +1,15 @@
 'use strict';
 // Fills the CRM with realistic demo data so you can explore it. Usage: npm run seed
 // Safe to run on an empty database only (it refuses if leads already exist).
+// Demo accounts get a random password, printed once. Set SEED_PASSWORD to choose your own.
 process.removeAllListeners('warning');
 const { q, setSetting, getSetting, seedOrgDefaults } = require('../src/db');
 const { runAsOrg } = require('../src/context');
 const { hashPassword, randomKey } = require('../src/auth');
+const { randomToken } = require('../src/secret');
+
+const SEED_PASSWORD = process.env.SEED_PASSWORD || randomToken(12);
+if (SEED_PASSWORD.length < 10) { console.error('SEED_PASSWORD must be at least 10 characters.'); process.exit(1); }
 const { scoreLead, rateFromScore } = require('../src/services/leads');
 
 // Seeds the first company (or a new demo company in multi-company mode with --new-company "Name").
@@ -31,16 +36,16 @@ const mail = (u) => u.replace('@', sfx + '@');
 let admin = q.get("SELECT id FROM users WHERE org_id=? AND role='admin' ORDER BY id LIMIT 1", ORG);
 const created = [];
 if (!admin) {
-  const id = q.insert('users', { name: 'Admin', email: mail('admin@example.com'), role: 'admin', password_hash: hashPassword('Changeme-2026'), is_platform_admin: q.get('SELECT 1 FROM users LIMIT 1') ? 0 : 1 });
-  admin = { id }; created.push(`${mail('admin@example.com')} / Changeme-2026`);
+  const id = q.insert('users', { name: 'Admin', email: mail('admin@example.com'), role: 'admin', password_hash: hashPassword(SEED_PASSWORD), is_platform_admin: q.get('SELECT 1 FROM users LIMIT 1') ? 0 : 1 });
+  admin = { id }; created.push(`${mail('admin@example.com')} / ${SEED_PASSWORD}`);
 }
 const team = [['Priya Sharma', 'priya@example.com', 'manager'], ['Rahul Verma', 'rahul@example.com', 'sales'], ['Ananya Iyer', 'ananya@example.com', 'sales']];
 const users = [admin.id];
 for (const [name, email0, role] of team) {
   const email = mail(email0);
   const ex = q.get('SELECT id FROM users WHERE email=?', email);
-  users.push(ex ? ex.id : q.insert('users', { name, email, role, password_hash: hashPassword('Demo-pass-2026') }));
-  if (!ex) created.push(`${email} / Demo-pass-2026 (${role})`);
+  users.push(ex ? ex.id : q.insert('users', { name, email, role, password_hash: hashPassword(SEED_PASSWORD) }));
+  if (!ex) created.push(`${email} / ${SEED_PASSWORD} (${role})`);
 }
 if (['My Company', 'Our Company'].includes(getSetting('company_brand'))) { setSetting('company_brand', 'Acme Cloud'); q.run("UPDATE orgs SET name='Acme Cloud' WHERE id=?", ORG); }
 
