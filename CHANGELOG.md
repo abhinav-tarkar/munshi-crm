@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+**Check before you upgrade**
+- `APP_SECRET` must now have at least 32 characters and not be a placeholder. If yours is shorter, set `ALLOW_WEAK_APP_SECRET=1` to keep reading saved credentials.
+- Docker now publishes the port on `127.0.0.1` only. Set `CRM_BIND=0.0.0.0` if other machines connect to it directly.
+
+**Security**
+- Demo accounts get a random password on each `npm run seed`, instead of a published one.
+- The container runs with a read-only system, no extra privileges and no Linux capabilities.
+- Database files, backups, uploads and keys are ignored by Git and Docker.
+- Each push runs the tests and scans the full history for leaked secrets.
+
+**Code**
+- Split the four largest files into smaller modules. Routes and behaviour are unchanged.
+
 ## 3.0.0 — November 2026: Munshi CRM, open source
 
 - Renamed to **Munshi CRM** and released as open source under the MIT licence.

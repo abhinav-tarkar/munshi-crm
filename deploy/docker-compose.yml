@@ -1,12 +1,23 @@
+# Free, self-hosted: one container and a SQLite database in a Docker volume. No other services needed.
+# Start from the repository root:  cp .env.example .env && docker compose --env-file .env -f deploy/docker-compose.yml up -d
 services:
   crm:
     build: ..
     restart: unless-stopped
-    ports: ["3000:3000"]
-    env_file: ../.env
+    # Private to this machine by default. Put Caddy or Cloudflare Tunnel in front for HTTPS.
+    ports: ["${CRM_BIND:-127.0.0.1}:3000:3000"]
+    env_file:
+      - path: ../.env
+        required: false
     environment:
+      PORT: "3000"
+      HOST: 0.0.0.0
       DATA_DIR: /app/data
     volumes:
       - crm-data:/app/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
 volumes:
   crm-data:

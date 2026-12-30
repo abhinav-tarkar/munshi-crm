@@ -1,5 +1,16 @@
+.git
+.github
 data/
+backups/
+uploads/
 .env
+.env.*
+!.env.example
+.app-secret
 node_modules/
 test/
+docs/
 *.sqlite
+*.sqlite-*
+*.db
+*.dump

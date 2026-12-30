@@ -1,0 +1,34 @@
+title = "Secret scan settings"
+# Paths are skipped only where the content is generated, third-party, sample or test data.
+# Never add source code here, least of all src/secret.js: a real key there must fail the build.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Vendored, compiled, sample and test files"
+paths = [
+  '''(^|/)vendor/''',
+  '''(^|/)_next/''',
+  '''(^|/)docs/screenshots/''',
+  '''(^|/)shots/''',
+  '''(^|/)samples/''',
+  '''(^|/)datapath/data/.*\.csv$''',
+  '''(^|/)activation-lab/[^/]+\.csv$''',
+  '''(^|/)activation-lab/results\.json$''',
+  '''(^|/)complaint-radar/data\.csv$''',
+  '''(^|/)card-pulse/[^/]+\.csv$''',
+  '''(^|/)test/[^/]+\.test\.js$''',
+  '''(^|/)test/e2e\.py$''',
+  '''(^|/)scripts/seed\.js$''',
+  '''(^|/)app/tests/[^/]+\.mjs$''',
+  '''(^|/)\.env\.example$''',
+]
+
+[[allowlists]]
+description = "Mock keys used in docs, tests and CI placeholders"
+regexTarget = "match"
+regexes = [
+  '''Bearer crm_(YOUR_TOKEN|x{4,}|…)''',
+  '''(pk|sk)_x{6,}''',
+]

@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: "What problem would this solve?", description: Say who has the problem and how they handle it today. }
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes: { label: Proposed solution, description: It must stay free to run and need no paid service. }

@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 loadEnv(path.join(__dirname, '.env'));
+require('./src/secret').ensureKey(); // stop now, not on the first saved password, if the key is weak
 const { q, db, getSetting, getPlatform, MODE, DATA_DIR, DB_PATH } = require('./src/db');
 const { runAsOrg } = require('./src/context');
 const { Router, HttpError, parseBody, send, parseUrl, clientIp } = require('./src/http');

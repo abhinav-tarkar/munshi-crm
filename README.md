@@ -1,6 +1,6 @@
 # Munshi CRM
 
-[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-6_min-c6ff3d?style=flat-square&logo=youtube&logoColor=black)](https://abhinav-tarkar.github.io/projects/munshi-crm/) ![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5+-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Zero dependencies](https://img.shields.io/badge/npm_dependencies-0-success?style=flat-square) ![Tests: 26 passing](https://img.shields.io/badge/tests-26_passing-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-6_min-c6ff3d?style=flat-square&logo=youtube&logoColor=black)](https://abhinav-tarkar.github.io/products/munshi-crm/) ![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5+-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Zero dependencies](https://img.shields.io/badge/npm_dependencies-0-success?style=flat-square) ![Tests: 30 passing](https://img.shields.io/badge/tests-30_passing-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **A free, open-source sales CRM that turns every signup on your website into a lead, then helps your team follow up and close the deal.**
 
@@ -10,9 +10,9 @@
 - **Zero dependencies.** Runs on Node.js alone, with nothing to install from npm, and uses no paid services.
 - **Built for Indian businesses** (₹ and lakh/crore formatting, GST-style quotes, WhatsApp logging, DPDP Act tools), and works anywhere.
 
-[Watch the 6-minute demo](https://abhinav-tarkar.github.io/projects/munshi-crm/) · [Features](docs/FEATURES.md) · [Deploy it](docs/DEPLOYMENT.md)
+[Watch the 6-minute demo](https://abhinav-tarkar.github.io/products/munshi-crm/) · [Features](docs/FEATURES.md) · [Deploy it](docs/DEPLOYMENT.md)
 
-![Munshi CRM dashboard](docs/screenshots/dashboard.png)
+![Munshi CRM dashboard](docs/screenshots/dashboard.webp)
 
 ---
 
@@ -43,9 +43,9 @@
 
 | Leads | Lead details |
 |---|---|
-| ![Leads list](docs/screenshots/leads.png) | ![Lead details](docs/screenshots/lead.png) |
+| ![Leads list](docs/screenshots/leads.webp) | ![Lead details](docs/screenshots/lead.webp) |
 | **Pipeline** | **Quote your customer accepts online** |
-| ![Pipeline](docs/screenshots/pipeline.png) | ![Online quote](docs/screenshots/quote.png) |
+| ![Pipeline](docs/screenshots/pipeline.webp) | ![Online quote](docs/screenshots/quote.webp) |
 
 ---
 
@@ -62,12 +62,12 @@ npm start                          # one company → http://localhost:3000
 Open it in your browser and create the owner account. Then:
 
 ```bash
-npm run seed                       # optional: demo data (admin@example.com / Changeme-2026)
+npm run seed                       # optional: demo data; prints a random password to sign in with
 CRM_MODE=saas npm start            # optional: host many companies, each signs up on its own
-npm test                           # 26 automated tests
+npm test                           # 30 automated tests
 ```
 
-Or with Docker: `cp .env.example .env && docker compose -f deploy/docker-compose.yml up -d`.
+Or with Docker: `cp .env.example .env && docker compose --env-file .env -f deploy/docker-compose.yml up -d`, then open http://localhost:3000. The port is private to that machine; to share it, put Caddy or Cloudflare Tunnel in front, or change `CRM_BIND` in `.env`.
 
 ## Connect your website
 
@@ -101,7 +101,7 @@ Free plans change, so check each provider's current limits.
 | `PUBLIC_URL` | Your https address, needed for email tracking, unsubscribe, quote and booking links |
 | `PORT`, `HOST` | Where to listen (default 3000, 0.0.0.0) |
 | `DATA_DIR` | Database, encryption key and backups (default `./data`) |
-| `APP_SECRET` | Optional fixed encryption key; otherwise one is generated in `DATA_DIR/.app-secret`. Back it up with the database. |
+| `APP_SECRET` | Optional fixed encryption key, at least 32 random characters; otherwise one is generated in `DATA_DIR/.app-secret`. Back it up with the database. |
 | `TRUST_PROXY` | `1` behind Caddy, Nginx or Cloudflare |
 | `BACKUPS` | `off` to turn off nightly backups |
 
@@ -114,6 +114,7 @@ Upgrading from an earlier version: replace the code and start it. The database u
 - [Security](docs/SECURITY.md): how accounts and data are protected
 - [Data protection](docs/DATA-PROTECTION.md): DPDP Act and GDPR features
 - [Features](docs/FEATURES.md): the full feature list
+- [Product notes](docs/PRODUCT-NOTES.md): the problem, and the decisions behind the product
 - `/api/docs` in any running installation: the API reference
 
 ## Project layout
@@ -124,7 +125,9 @@ src/db.js                    Schema, automatic migrations, per-company settings
 src/context.js               Request-scoped company context
 src/auth.js, src/secret.js   Passwords, sessions, two-step sign-in, tokens, encryption at rest
 src/entities.js              Record rules and cross-company link checks
-src/routes/                  auth, crud, sales, admin, platform, public, docs
+src/routes/                  auth, crud, admin, platform, docs
+src/routes/sales/            leads, timeline, email, pipeline, quotes, sequences, notifications, search, reports
+src/routes/public/           lead form, submissions, quotes, booking, unsubscribe, tracking
 src/services/                leads (capture, scoring), events (automations, webhooks), email, sequences, custom fields, notifications
 public/                      Web app (plain JavaScript, no build step), embed script, booking page, phone app files
 scripts/seed.js              Demo data
@@ -133,7 +136,11 @@ test/                        Automated tests (company isolation, features, core)
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run `npm test` before opening a pull request, and keep the project free of runtime dependencies.
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please run `npm test` before opening a pull request, and keep the project free of runtime dependencies.
+
+## Support the project
+
+It is free, with no paid plan. If it helps you, star the repository, report a problem or tell someone who could use it.
 
 ## Licence
 
