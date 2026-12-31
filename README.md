@@ -1,6 +1,6 @@
 # Munshi CRM
 
-[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-6_min-c6ff3d?style=flat-square&logo=youtube&logoColor=black)](https://abhinav-tarkar.github.io/products/munshi-crm/) ![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5+-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Zero dependencies](https://img.shields.io/badge/npm_dependencies-0-success?style=flat-square) ![Tests: 30 passing](https://img.shields.io/badge/tests-30_passing-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-6_min-a8b08c?style=flat-square&logo=youtube&logoColor=black)](https://abhinav-tarkar.github.io/products/munshi-crm/) ![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5+-5b7a5f?style=flat-square&logo=nodedotjs&logoColor=white) ![Zero dependencies](https://img.shields.io/badge/npm_dependencies-0-success?style=flat-square) ![Tests: 30 passing](https://img.shields.io/badge/tests-30_passing-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **A free, open-source sales CRM that turns every signup on your website into a lead, then helps your team follow up and close the deal.**
 

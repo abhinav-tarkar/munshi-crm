@@ -75,7 +75,7 @@ module.exports = function (r) {
       if (SECRET_SETTINGS.includes(k) && v === MASK) continue;
       if (k === 'email_provider' && !['none', 'brevo', 'resend', 'smtp'].includes(v)) throw new HttpError(400, 'Unknown email provider');
       if (k === 'visibility' && !['all', 'own'].includes(v)) throw new HttpError(400, 'Invalid visibility');
-      if (k === 'brand_color' && v && !/^#[0-9a-f]{6}$/i.test(v)) throw new HttpError(400, 'Brand colour must look like #8c1c33');
+      if (k === 'brand_color' && v && !/^#[0-9a-f]{6}$/i.test(v)) throw new HttpError(400, 'Brand colour must look like #7a3a44');
       if (k === 'brand_logo' && v) {
         if (!/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(v)) throw new HttpError(400, 'Logo must be a PNG, JPG, WebP or SVG image');
         if (v.length > 300000) throw new HttpError(400, 'Logo must be under about 200 KB');
