@@ -16,7 +16,7 @@ async function consoleCompanies(box) {
     <div class="kpis kpis-4"><div class="kpi"><span class="kpi-l">Companies</span><b>${rows.length}</b></div><div class="kpi"><span class="kpi-l">Active companies</span><b>${rows.filter(o => o.status === 'active').length}</b></div>
       <div class="kpi"><span class="kpi-l">Leads</span><b>${rows.reduce((a, o) => a + o.leads, 0).toLocaleString('en-IN')}</b></div><div class="kpi"><span class="kpi-l">Active users</span><b>${rows.reduce((a, o) => a + o.users, 0)}</b></div></div>
     <section class="panel"><div class="panel-head"><h2>Companies</h2>${mode === 'saas' ? '<button class="btn primary" id="addorg">Add company</button>' : ''}</div>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Company</th><th>Users</th><th>Leads</th><th>Contacts</th><th>Deals</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table"><thead><tr><th>Company</th><th>Users</th><th>Leads</th><th>Contacts</th><th>Deals</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody>
     ${rows.map(o => `<tr><td class="strong">${esc(o.name)}<div class="sub">${esc(o.admin_email || '')} · since ${esc(String(o.created_at).slice(0, 10))}</div></td>
       <td>${o.users}</td><td>${o.leads}</td><td>${o.contacts}</td><td>${o.deals}</td><td>${o.last_login ? ago(o.last_login) : '<span class="muted">Never</span>'}</td>
       <td>${o.status === 'active' ? 'Active' : pill('lost', { lost: 'Suspended' })}</td><td><button class="link-btn" data-org="${o.id}">Manage</button></td></tr>`).join('')}</tbody></table></div></section>`;

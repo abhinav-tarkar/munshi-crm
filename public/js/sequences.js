@@ -4,7 +4,7 @@ async function renderSequences(el) {
   const { rows } = await GET('/api/sequences');
   el.innerHTML = `<div class="page-head"><h1>Sequences</h1><div class="actions">${isManager() ? '<a class="btn primary" href="#/sequences/new">New sequence</a>' : ''}</div></div>
     <p class="muted lede">A sequence sends a series of emails and reminders on a schedule, so no lead is forgotten. It stops on its own when the person unsubscribes, is converted or disqualified, or when someone on your team calls, meets or messages them.</p>
-    ${rows.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Sequence</th><th>Steps</th><th>In progress</th><th>Finished</th><th>Stopped early</th><th>Status</th></tr></thead><tbody>
+    ${rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table"><thead><tr><th>Sequence</th><th>Steps</th><th>In progress</th><th>Finished</th><th>Stopped early</th><th>Status</th></tr></thead><tbody>
       ${rows.map(r => `<tr data-href="#/sequences/${r.id}"><td><a class="strong" href="#/sequences/${r.id}">${esc(r.name)}</a></td><td>${r.step_count}</td><td>${r.active_count}</td><td>${r.completed_count}</td><td>${r.stopped_count}</td>
       <td>${r.active ? pill('won', { won: 'Running' }) : pill('lost', { lost: 'Paused' })}</td></tr>`).join('')}</tbody></table></div>`
     : emptyState('No sequences yet', 'Create one — for example: welcome email today, a follow-up after 2 days, a call reminder on day 4, and a final check-in on day 7.', isManager() ? '<a class="btn primary" href="#/sequences/new">New sequence</a>' : '')}`;

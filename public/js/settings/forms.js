@@ -20,7 +20,7 @@ async function sForms(box) {
   const { rows } = await GET('/api/forms');
   box.innerHTML = `<section class="panel"><div class="panel-head"><h2>Website forms</h2>${isAdmin() ? '<button class="btn primary" id="addform">Add form</button>' : ''}</div>
     <p class="muted">Every signup, contact or demo-request form on your website becomes a lead here automatically. Create one entry per form (or one for the whole site), then choose how to connect it.</p>
-    ${rows.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Form</th><th>Leads</th><th>Last lead received</th><th>Assignment</th><th>Status</th><th></th></tr></thead><tbody>
+    ${rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table"><thead><tr><th>Form</th><th>Leads</th><th>Last lead received</th><th>Assignment</th><th>Status</th><th></th></tr></thead><tbody>
       ${rows.map(f => `<tr><td class="strong">${esc(f.name)}<div class="sub">${esc(f.allowed_origins)}</div></td><td>${f.lead_count}</td><td>${f.last_lead_at ? ago(f.last_lead_at) : '<span class="muted">None yet — submit a test signup on your site</span>'}</td><td>${f.assign_mode === 'owner' ? esc(f.default_owner_name || '—') : 'Round-robin'}</td>
       <td>${f.active ? 'Live' : '<span class="muted">Paused</span>'}</td><td class="nowrap"><button class="btn small primary" data-connect="${f.id}">Connect to website</button> ${isAdmin() ? `<button class="link-btn" data-edit="${f.id}">Edit</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`
     : emptyState('No website forms yet', 'Add a form to get a snippet for your website.', isAdmin() ? '' : '<p class="muted">Ask an admin to add one.</p>')}</section>`;
@@ -66,7 +66,7 @@ async function sPipeline(box) {
   let stages = rows.map(s => ({ ...s }));
   const draw = () => {
     box.innerHTML = `<section class="panel"><h2>Pipeline stages</h2><p class="muted">Stages appear as columns on the Pipeline board, in this order. Probability is used for the weighted forecast. You need one Won and one Lost stage. Deals in a removed stage move to the first stage.</p>
-      <div class="table-wrap"><table class="table stages"><thead><tr><th>Order</th><th>Stage name</th><th>Win probability %</th><th>Type</th><th>Deals</th><th></th></tr></thead><tbody>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table stages"><thead><tr><th>Order</th><th>Stage name</th><th>Win probability %</th><th>Type</th><th>Deals</th><th></th></tr></thead><tbody>
       ${stages.map((s, i) => `<tr data-i="${i}"><td class="nowrap"><button class="icon-btn" data-up="${i}" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="icon-btn" data-down="${i}" aria-label="Move down" ${i < stages.length - 1 ? '' : 'disabled'}>↓</button></td>
         <td><input data-k="name" value="${esc(s.name)}" aria-label="Stage name"></td><td><input data-k="probability" type="number" min="0" max="100" value="${s.probability}" aria-label="Probability"></td>
         <td><select data-k="kind" aria-label="Type">${['open', 'won', 'lost'].map(k => `<option value="${k}" ${s.kind === k ? 'selected' : ''}>${k === 'open' ? 'In progress' : cap(k)}</option>`).join('')}</select></td>

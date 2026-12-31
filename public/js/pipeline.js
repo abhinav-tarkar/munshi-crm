@@ -24,7 +24,7 @@ async function renderDeals(el) {
     $('#sum', el).textContent = `${total} deals · ${moneyShort(sumV)} total · ${moneyShort(sumW)} weighted`;
     const box = $('#board', el);
     if (st.mode === 'list') {
-      box.innerHTML = rows.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Deal</th><th>Stage</th><th>Value</th><th>Close date</th><th>Owner</th><th>Updated</th></tr></thead><tbody>
+      box.innerHTML = rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table"><thead><tr><th>Deal</th><th>Stage</th><th>Value</th><th>Close date</th><th>Owner</th><th>Updated</th></tr></thead><tbody>
         ${rows.map(d => `<tr data-href="#/deals/${d.id}"><td><a class="strong" href="#/deals/${d.id}">${esc(d.title)}</a><div class="sub">${esc([d.company_name, d.contact_name].filter(Boolean).join(' · '))}</div></td>
         <td>${esc(d.stage_name || '')} ${d.status !== 'open' ? pill(d.status) : ''}</td><td class="num">${money(d.value, d.currency)}</td><td>${esc(d.expected_close || '')}</td><td>${esc(d.owner_name || '')}</td><td>${ago(d.updated_at)}</td></tr>`).join('')}</tbody></table></div>`
         : emptyState('No deals match', 'Convert a qualified lead or create a deal to start your pipeline.');
@@ -106,7 +106,7 @@ async function renderDeals(el) {
 async function renderQuotes(el) {
   const { rows } = await GET('/api/quotes');
   el.innerHTML = `<div class="page-head"><h1>Quotes</h1><div class="actions"><a class="btn" href="#/products">Products</a><a class="btn primary" href="#/quotes/new">New quote</a></div></div>
-    ${rows.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Number</th><th>For</th><th>Deal</th><th>Total</th><th>Status</th><th>Created</th></tr></thead><tbody>
+    ${rows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table"><thead><tr><th>Number</th><th>For</th><th>Deal</th><th>Total</th><th>Status</th><th>Created</th></tr></thead><tbody>
     ${rows.map(qu => `<tr data-href="#/quotes/${qu.id}"><td><a class="strong" href="#/quotes/${qu.id}">${esc(qu.number)}</a><div class="sub">${esc(qu.title || '')}</div></td><td>${esc(qu.company_name || qu.contact_name || '')}</td>
       <td>${qu.deal_id ? `<a href="#/deals/${qu.deal_id}">${esc(qu.deal_title)}</a>` : ''}</td><td class="num">${money(qu.total, qu.currency)}</td><td>${pill(qu.status)}</td><td>${ago(qu.created_at)}</td></tr>`).join('')}</tbody></table></div>`
     : emptyState('No quotes yet', 'Build a quote from your product list and send it as a PDF.', '<a class="btn primary" href="#/quotes/new">New quote</a>')}`;
@@ -140,7 +140,7 @@ async function renderQuoteEditor(id, el, query) {
         <div class="field"><label for="q_valid">Valid until</label><input id="q_valid" type="date" name="valid_until" value="${esc(qu.valid_until || '')}"></div>
       </div>
       <h3 class="mt">Line items</h3>
-      <div class="table-wrap"><table class="table items"><thead><tr><th>Item</th><th class="w-num">Qty</th><th class="w-num">Unit price</th><th class="w-num">Tax %</th><th class="w-num">Amount</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table items"><thead><tr><th>Item</th><th class="w-num">Qty</th><th class="w-num">Unit price</th><th class="w-num">Tax %</th><th class="w-num">Amount</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
       <div class="row"><button type="button" class="btn small" id="additem">Add line</button>
         <select id="addprod" class="small"><option value="">Add from products…</option>${products.map(p => `<option value="${p.value}">${esc(p.label)} — ${money(p.row.price)}</option>`).join('')}</select></div>
       <div class="quote-bottom"><div class="grid-form one">

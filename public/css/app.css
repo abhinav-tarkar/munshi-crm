@@ -498,3 +498,4 @@ main:focus-visible { outline: none; }
 :root[data-theme="dark"] .pill-converted { background: #3a3240; color: #cbbbd6; }
 :root[data-theme="dark"] .heat-hot { color: #d9a58f; }
 :root[data-theme="dark"] .notice.warn { color: #dfcfa8; }
+.hbars a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

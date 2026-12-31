@@ -91,10 +91,10 @@ async function renderReports(el) {
     <section class="panel span2"><h3>Revenue forecast by expected close month</h3><p class="muted small">Light bars are total open value; dark bars are weighted by each stage’s win probability.</p>
       ${columnChart(d.forecast.map(f => ({ k: f.m, v: f.v, w: f.w, cls: 'bar-light' })), { fmt: moneyShort, label: m => m ? new Date(m + '-01').toLocaleDateString(undefined, { month: 'short', year: '2-digit' }) : 'No date' })}</section>
     <section class="panel"><h3>Lead funnel</h3>${funnel(d.funnel)}</section>
-    <section class="panel span2"><h3>Team leaderboard</h3><div class="table-wrap"><table class="table compact"><thead><tr><th>Rep</th><th>Won deals</th><th>Won value</th><th>Calls, emails & meetings</th><th>Open leads</th></tr></thead>
+    <section class="panel span2"><h3>Team leaderboard</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table compact"><thead><tr><th>Rep</th><th>Won deals</th><th>Won value</th><th>Calls, emails & meetings</th><th>Open leads</th></tr></thead>
       <tbody>${d.leaderboard.map(u => `<tr><td class="strong">${esc(u.name)}</td><td>${u.won_count}</td><td class="num">${money(u.won_value)}</td><td>${u.activities}</td><td>${u.open_leads}</td></tr>`).join('')}</tbody></table></div></section>
     <section class="panel"><h3>Why deals were lost</h3>${hbars(d.lostReasons)}</section>
-    <section class="panel span2"><h3>Lead sources and conversion</h3><div class="table-wrap"><table class="table compact"><thead><tr><th>Source</th><th>Leads</th><th>Converted</th><th>Conversion rate</th></tr></thead>
+    <section class="panel span2"><h3>Lead sources and conversion</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table compact"><thead><tr><th>Source</th><th>Leads</th><th>Converted</th><th>Conversion rate</th></tr></thead>
       <tbody>${d.leadsBySource.map(s => `<tr><td>${esc(s.k)}</td><td>${s.n}</td><td>${s.converted}</td><td>${s.n ? Math.round(100 * s.converted / s.n) : 0}%</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No leads in this period.</td></tr>'}</tbody></table></div></section>
     <section class="panel"><h3>Top campaigns (UTM)</h3>${hbars(d.campaigns, { sub: r => r.converted ? `· ${r.converted} converted` : '' })}</section>
     <section class="panel"><h3>Lead status today</h3>${hbars(d.leadsByStatus.map(s => ({ k: STATUS_LABEL[s.k] || s.k, n: s.n })))}</section>
