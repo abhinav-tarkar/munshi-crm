@@ -39,7 +39,7 @@ async function sUsers(box) {
   const { rows } = await GET('/api/users');
   box.innerHTML = `<section class="panel"><div class="panel-head"><h2>Team</h2><button class="btn primary" id="adduser">Invite teammate</button></div>
     <p class="muted">Sales reps work leads and deals. Managers can also import, export, delete and set up forms, templates, sequences and automations. Admins manage the team, security and company settings. New website leads are shared round-robin between active reps and managers. Add as many teammates as you like.</p>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Two-step</th><th>Last sign-in</th><th></th></tr></thead><tbody>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Two-step</th><th>Last sign-in</th><th></th></tr></thead><tbody>
     ${rows.map(u => `<tr><td class="strong">${esc(u.name)}</td><td>${esc(u.email)}</td><td>${cap(u.role)}</td>
       <td>${!u.active ? '<span class="muted">Deactivated</span>' : u.pending ? '<span class="pill pill-sent">Invited</span>' : 'Active'}</td><td>${u.totp_enabled ? '<span class="pill pill-won">On</span>' : '<span class="muted">Off</span>'}</td>
       <td>${u.last_login_at ? ago(u.last_login_at) : '<span class="muted">Never</span>'}</td><td class="nowrap">${u.pending ? `<button class="link-btn" data-resend="${u.id}">Resend invite</button> ` : ''}<button class="link-btn" data-edit="${u.id}">Edit</button></td></tr>`).join('')}</tbody></table></div></section>`;
